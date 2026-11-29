@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Download, ArrowDownRight } from "lucide-react";
 import { personalInfo } from "@/data/personal";
-import { SpiderWebSvg } from "./animations/SpiderWebDecor";
+import { SpiderIconSvg, SpiderWebSvg } from "./animations/SpiderWebDecor";
 
 export function Hero() {
   const prefersReduced = useReducedMotion();
@@ -14,6 +14,7 @@ export function Hero() {
   const targetRef = useRef({ x: 0, y: 0, active: false });
   const currentRef = useRef({ x: 0, y: 0, radius: 0 });
   const [maskState, setMaskState] = useState({ x: 0, y: 0, radius: 0 });
+  const [mobileUnmasked, setMobileUnmasked] = useState(false);
 
   useEffect(() => {
     if (prefersReduced) return;
@@ -78,10 +79,13 @@ export function Hero() {
       id="hero"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full min-h-screen overflow-hidden flex items-center justify-center bg-white cursor-crosshair pt-16"
+      className="relative w-full min-h-screen overflow-hidden flex items-start md:items-center justify-center bg-white md:cursor-crosshair pt-20 md:pt-16"
     >
-      {/* Centered Identity + Mask Stage */}
-      <div ref={stageRef} className="absolute inset-0 pointer-events-none">
+      {/* ================= DESKTOP VIEW (UNCHANGED) ================= */}
+      <div
+        ref={stageRef}
+        className="hidden md:block absolute inset-0 pointer-events-none"
+      >
         {/* Bottom Identity Layer (Developer Face — 5% smaller than Spider-Man image) */}
         <div className="absolute inset-0 flex items-end justify-center bg-white z-10">
           <Image
@@ -117,33 +121,32 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Soft readability scrim on mobile */}
-      <div
-        className="absolute inset-0 z-25 pointer-events-none md:hidden"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.68) 52%, rgba(255,255,255,0.88) 100%)",
-        }}
-      />
-
       {/* Corner Spiderwebs with gentle pulse */}
       <motion.div
-        animate={prefersReduced ? undefined : { scale: [1, 1.03, 1], opacity: [0.15, 0.22, 0.15] }}
+        animate={
+          prefersReduced
+            ? undefined
+            : { scale: [1, 1.03, 1], opacity: [0.15, 0.22, 0.15] }
+        }
         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-0 left-0 w-44 h-44 sm:w-64 sm:h-64 md:w-[380px] md:h-[380px] text-gray-800 -translate-x-1/4 -translate-y-1/4 pointer-events-none z-25"
+        className="absolute top-0 left-0 w-36 h-36 sm:w-52 sm:h-52 md:w-[380px] md:h-[380px] text-gray-800 -translate-x-1/4 -translate-y-1/4 pointer-events-none z-25"
       >
         <SpiderWebSvg className="w-full h-full" />
       </motion.div>
       <motion.div
-        animate={prefersReduced ? undefined : { scale: [1, 1.03, 1], opacity: [0.15, 0.22, 0.15] }}
+        animate={
+          prefersReduced
+            ? undefined
+            : { scale: [1, 1.03, 1], opacity: [0.15, 0.22, 0.15] }
+        }
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
-        className="absolute bottom-0 right-0 w-52 h-52 sm:w-72 sm:h-72 md:w-[460px] md:h-[460px] text-gray-800 translate-x-1/4 translate-y-1/4 pointer-events-none z-25"
+        className="absolute bottom-0 right-0 w-40 h-40 sm:w-56 sm:h-56 md:w-[460px] md:h-[460px] text-gray-800 translate-x-1/4 translate-y-1/4 pointer-events-none z-25"
       >
         <SpiderWebSvg className="w-full h-full" />
       </motion.div>
 
-      {/* Left-aligned Hero Typography & CTAs */}
-      <div className="relative z-30 w-full max-w-7xl mx-auto px-6 md:px-16 lg:px-24 py-12">
+      {/* Desktop Left-aligned Hero Typography & CTAs */}
+      <div className="hidden md:block relative z-30 w-full max-w-7xl mx-auto px-6 md:px-16 lg:px-24 py-12">
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -174,7 +177,7 @@ export function Hero() {
             initial={prefersReduced ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.28 }}
-            className="text-sm sm:text-base text-gray-700 font-medium leading-relaxed max-w-md mb-7 bg-white/60 md:bg-transparent backdrop-blur-[2px] md:backdrop-blur-none rounded-lg p-2.5 md:p-0"
+            className="text-sm sm:text-base text-gray-700 font-medium leading-relaxed max-w-md mb-7"
           >
             Building modern, scalable, responsive web applications with{" "}
             <span className="font-bold text-gray-900">Next.js</span>,{" "}
@@ -212,6 +215,121 @@ export function Hero() {
             </motion.a>
           </motion.div>
         </motion.div>
+      </div>
+
+      {/* ================= MOBILE VIEW (TEXT-FIRST + FLUSH BOTTOM PORTRAIT) ================= */}
+      <div className="md:hidden relative z-30 w-full min-h-[calc(100vh-5rem)] max-w-md mx-auto px-5 pt-4 flex flex-col justify-between">
+        {/* Top: Clean Left-Aligned Editorial Header & CTAs */}
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="w-full text-left"
+        >
+          <div className="inline-flex items-center gap-2 mb-2.5">
+            <span className="w-5 h-0.5 bg-[#a31515] rounded-full" />
+            <p className="text-[#a31515] text-[11px] font-bold tracking-[0.2em] uppercase">
+              {personalInfo.eyebrow}
+            </p>
+          </div>
+
+          <h1 className="text-[44px] sm:text-5xl font-black italic uppercase tracking-tighter leading-[0.92] text-gray-900 spider-title-shadow mb-3.5">
+            {personalInfo.firstName}
+            <br />
+            {personalInfo.lastName}.
+          </h1>
+
+          <p className="text-sm text-gray-600 font-medium leading-relaxed mb-5">
+            Building modern, scalable web applications with{" "}
+            <span className="font-bold text-gray-900">Next.js</span>,{" "}
+            <span className="font-bold text-gray-900">React</span>,{" "}
+            <span className="font-bold text-gray-900">Node.js</span>,{" "}
+            <span className="font-bold text-gray-900">Tailwind CSS</span> &amp;{" "}
+            <span className="font-bold text-gray-900">PostgreSQL</span>.
+          </p>
+
+          <div className="grid grid-cols-2 gap-3 w-full">
+            <a
+              href="#projects"
+              className="inline-flex items-center justify-center gap-1.5 bg-[#a31515] hover:bg-[#7a0f0f] text-white px-4 py-3.5 rounded-xl font-bold text-xs tracking-wide uppercase transition-colors shadow-[0_6px_16px_rgba(163,21,21,0.3)]"
+            >
+              Explore Work
+              <ArrowDownRight className="w-4 h-4 shrink-0" />
+            </a>
+
+            <a
+              href={personalInfo.resumePath}
+              download={personalInfo.resumeFilename}
+              className="inline-flex items-center justify-center gap-1.5 text-white bg-gray-900 hover:bg-black px-4 py-3.5 rounded-xl font-bold text-xs tracking-wide uppercase transition-colors shadow-sm"
+            >
+              <Download className="w-4 h-4 shrink-0" />
+              Resume
+            </a>
+          </div>
+        </motion.div>
+
+        {/* Bottom: Flush Full-Width Interactive Spider-Man / Aditya Portrait */}
+        <motion.button
+          type="button"
+          onClick={() => setMobileUnmasked((prev) => !prev)}
+          aria-pressed={mobileUnmasked}
+          aria-label={
+            mobileUnmasked
+              ? "Show Spider-Man mask"
+              : "Tap to unmask and reveal Aditya Sulekar"
+          }
+          initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          className="relative w-full h-[330px] sm:h-[370px] mt-6 flex items-end justify-center cursor-pointer focus:outline-none"
+        >
+          {/* Soft crimson aura behind portrait */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                "radial-gradient(circle at 50% 60%, rgba(163,21,21,0.09) 0%, transparent 65%)",
+            }}
+          />
+
+          {/* Bottom Identity Layer (5% smaller) */}
+          <div className="absolute inset-0 flex items-end justify-center z-10">
+            <Image
+              src={personalInfo.faceImage}
+              alt="Aditya Sulekar — Full-Stack Developer"
+              width={736}
+              height={736}
+              priority
+              className="h-full w-auto max-w-none object-contain object-bottom select-none scale-95 origin-bottom"
+            />
+          </div>
+
+          {/* Top Mask Layer (100% opaque white backing when masked, 20% Spider-Man on tap) */}
+          <motion.div
+            animate={{ opacity: mobileUnmasked ? 0.2 : 1 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0 flex items-end justify-center z-20"
+            style={{
+              backgroundColor: mobileUnmasked ? "transparent" : "#ffffff",
+            }}
+          >
+            <Image
+              src={personalInfo.heroImage}
+              alt="Spider-Man themed hero visual"
+              width={736}
+              height={736}
+              priority
+              className="h-full w-auto max-w-none object-contain object-bottom select-none"
+            />
+          </motion.div>
+
+          {/* Identity Toggle Pill */}
+          <span className="relative z-30 mb-3 ml-auto mr-1 inline-flex items-center gap-1.5 rounded-full bg-gray-950/90 backdrop-blur-sm text-white px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wider shadow-lg border border-white/10">
+            <SpiderIconSvg className="w-3 h-3 text-[#ef4444]" />
+            {mobileUnmasked ? "Mask On" : "Tap to Unmask"}
+          </span>
+        </motion.button>
       </div>
     </section>
   );
