@@ -24,6 +24,11 @@ export const metadata: Metadata = {
     "Portfolio",
   ],
   authors: [{ name: "Aditya Sulekar" }],
+  icons: {
+    icon: "/images/favicon.png",
+    shortcut: "/images/favicon.png",
+    apple: "/images/favicon.png",
+  },
   openGraph: {
     title: "Aditya Sulekar | Full-Stack Developer",
     description:
