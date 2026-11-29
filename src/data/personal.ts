@@ -1,0 +1,40 @@
+import { PersonalInfo } from "@/types/portfolio";
+
+export const personalInfo: PersonalInfo = {
+  name: "Aditya Sulekar",
+  firstName: "Aditya",
+  lastName: "Sulekar",
+  brandName: "ADITYA.",
+  title: "Full-Stack Developer",
+  eyebrow: "Full-Stack Developer",
+  location: "Kolhapur, Maharashtra, India",
+  email: "adysulekar@gmail.com",
+  phone: "+91 9309977381",
+  phoneHref: "tel:+919309977381",
+  linkedin: "https://linkedin.com/in/aditya-sulekar-283265366",
+  github: "https://github.com/adityasulekar",
+  resumePath: "/resume/Aditya-Sulekar-Resume.pdf",
+  resumeFilename: "Aditya-Sulekar-Resume.pdf",
+  heroImage: "/images/spidy.png",
+  faceImage: "/images/me2.png",
+  summaryParagraphs: [
+    "Full-stack developer with a BCA degree and currently pursuing MCA at Shivaji University, building production-style web applications using Next.js, React, Node.js, Tailwind CSS, and PostgreSQL.",
+    "Hands-on experience designing REST APIs, database schemas, and administrative dashboards, with practical experience working in Git-based development workflows. Strong foundation in object-oriented programming, data structures, and software development lifecycle practices focused on scalable, efficient, and user-friendly software solutions.",
+  ],
+  primaryTechStack: [
+    "Next.js",
+    "React.js",
+    "Node.js",
+    "PostgreSQL",
+    "Tailwind CSS",
+    "TypeScript",
+  ],
+  marqueeItems: [
+    "FULL-STACK DEVELOPER",
+    "NEXT.JS & REACT",
+    "NODE.JS & REST APIS",
+    "POSTGRESQL & DRIZZLE ORM",
+    "TAILWIND CSS",
+    "TYPESCRIPT",
+  ],
+};
