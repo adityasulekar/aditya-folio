@@ -79,15 +79,15 @@ export function Hero() {
       id="hero"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full min-h-screen overflow-hidden flex items-start md:items-center justify-center bg-white md:cursor-crosshair pt-20 md:pt-16"
+      className="relative w-full min-h-screen overflow-hidden flex items-start md:items-center justify-center bg-white dark:bg-[#09090b] md:cursor-crosshair pt-20 md:pt-16 transition-colors duration-300"
     >
-      {/* ================= DESKTOP VIEW (UNCHANGED) ================= */}
+      {/* ================= DESKTOP VIEW (UNCHANGED LAYOUT + DARK MODE SUPPORT) ================= */}
       <div
         ref={stageRef}
         className="hidden md:block absolute inset-0 pointer-events-none"
       >
         {/* Bottom Identity Layer (Developer Face — 5% smaller than Spider-Man image) */}
-        <div className="absolute inset-0 flex items-end justify-center bg-white z-10">
+        <div className="absolute inset-0 flex items-end justify-center bg-white dark:bg-[#09090b] z-10 transition-colors duration-300">
           <Image
             src={personalInfo.faceImage}
             alt="Aditya Sulekar — Full-Stack Developer"
@@ -100,7 +100,7 @@ export function Hero() {
 
         {/* Top Mask Layer (Spider-Man) with delayed, soft-blurred cursor reveal */}
         <div
-          className="absolute inset-0 flex items-end justify-center bg-white z-20"
+          className="absolute inset-0 flex items-end justify-center bg-white dark:bg-[#09090b] z-20 transition-colors duration-300"
           style={
             prefersReduced || !topMaskImage
               ? undefined
@@ -129,7 +129,7 @@ export function Hero() {
             : { scale: [1, 1.03, 1], opacity: [0.15, 0.22, 0.15] }
         }
         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-0 left-0 w-36 h-36 sm:w-52 sm:h-52 md:w-[380px] md:h-[380px] text-gray-800 -translate-x-1/4 -translate-y-1/4 pointer-events-none z-25"
+        className="absolute top-0 left-0 w-36 h-36 sm:w-52 sm:h-52 md:w-[380px] md:h-[380px] text-gray-800 dark:text-white/40 -translate-x-1/4 -translate-y-1/4 pointer-events-none z-25"
       >
         <SpiderWebSvg className="w-full h-full" />
       </motion.div>
@@ -140,7 +140,7 @@ export function Hero() {
             : { scale: [1, 1.03, 1], opacity: [0.15, 0.22, 0.15] }
         }
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
-        className="absolute bottom-0 right-0 w-40 h-40 sm:w-56 sm:h-56 md:w-[460px] md:h-[460px] text-gray-800 translate-x-1/4 translate-y-1/4 pointer-events-none z-25"
+        className="absolute bottom-0 right-0 w-40 h-40 sm:w-56 sm:h-56 md:w-[460px] md:h-[460px] text-gray-800 dark:text-white/40 translate-x-1/4 translate-y-1/4 pointer-events-none z-25"
       >
         <SpiderWebSvg className="w-full h-full" />
       </motion.div>
@@ -157,7 +157,7 @@ export function Hero() {
             initial={prefersReduced ? false : { opacity: 0, x: -12 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-[#a31515] text-xs md:text-sm font-bold tracking-[0.22em] uppercase mb-3"
+            className="text-[#a31515] dark:text-[#ef4444] text-xs md:text-sm font-bold tracking-[0.22em] uppercase mb-3"
           >
             {personalInfo.eyebrow}
           </motion.p>
@@ -166,7 +166,7 @@ export function Hero() {
             initial={prefersReduced ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="text-5xl sm:text-6xl md:text-7xl font-black italic uppercase tracking-tighter leading-[0.95] text-gray-900 spider-title-shadow mb-5"
+            className="text-5xl sm:text-6xl md:text-7xl font-black italic uppercase tracking-tighter leading-[0.95] text-gray-900 dark:text-white spider-title-shadow mb-5"
           >
             {personalInfo.firstName}
             <br />
@@ -177,14 +177,14 @@ export function Hero() {
             initial={prefersReduced ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.28 }}
-            className="text-sm sm:text-base text-gray-700 font-medium leading-relaxed max-w-md mb-7"
+            className="text-sm sm:text-base text-gray-700 dark:text-gray-300 font-medium leading-relaxed max-w-md mb-7"
           >
             Building modern, scalable, responsive web applications with{" "}
-            <span className="font-bold text-gray-900">Next.js</span>,{" "}
-            <span className="font-bold text-gray-900">React</span>,{" "}
-            <span className="font-bold text-gray-900">Node.js</span>,{" "}
-            <span className="font-bold text-gray-900">Tailwind CSS</span> &amp;{" "}
-            <span className="font-bold text-gray-900">PostgreSQL</span>.
+            <span className="font-bold text-gray-900 dark:text-white">Next.js</span>,{" "}
+            <span className="font-bold text-gray-900 dark:text-white">React</span>,{" "}
+            <span className="font-bold text-gray-900 dark:text-white">Node.js</span>,{" "}
+            <span className="font-bold text-gray-900 dark:text-white">Tailwind CSS</span> &amp;{" "}
+            <span className="font-bold text-gray-900 dark:text-white">PostgreSQL</span>.
           </motion.p>
 
           <motion.div
@@ -208,7 +208,7 @@ export function Hero() {
               download={personalInfo.resumeFilename}
               whileHover={prefersReduced ? undefined : { y: -3, scale: 1.02 }}
               whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-              className="inline-flex items-center gap-2 text-white bg-gray-900 hover:bg-black px-6 py-3.5 rounded-lg font-bold text-xs sm:text-sm tracking-wide transition-colors duration-300 hover:shadow-[0_10px_20px_rgba(0,0,0,0.25)] uppercase"
+              className="inline-flex items-center gap-2 text-white bg-gray-900 hover:bg-black dark:bg-white dark:text-gray-950 dark:hover:bg-gray-200 px-6 py-3.5 rounded-lg font-bold text-xs sm:text-sm tracking-wide transition-colors duration-300 hover:shadow-[0_10px_20px_rgba(0,0,0,0.25)] uppercase"
             >
               <Download className="w-4 h-4" />
               Download Resume
@@ -228,24 +228,24 @@ export function Hero() {
         >
           <div className="inline-flex items-center gap-2 mb-2.5">
             <span className="w-5 h-0.5 bg-[#a31515] rounded-full" />
-            <p className="text-[#a31515] text-[11px] font-bold tracking-[0.2em] uppercase">
+            <p className="text-[#a31515] dark:text-[#ef4444] text-[11px] font-bold tracking-[0.2em] uppercase">
               {personalInfo.eyebrow}
             </p>
           </div>
 
-          <h1 className="text-[44px] sm:text-5xl font-black italic uppercase tracking-tighter leading-[0.92] text-gray-900 spider-title-shadow mb-3.5">
+          <h1 className="text-[44px] sm:text-5xl font-black italic uppercase tracking-tighter leading-[0.92] text-gray-900 dark:text-white spider-title-shadow mb-3.5">
             {personalInfo.firstName}
             <br />
             {personalInfo.lastName}.
           </h1>
 
-          <p className="text-sm text-gray-600 font-medium leading-relaxed mb-5">
+          <p className="text-sm text-gray-600 dark:text-gray-300 font-medium leading-relaxed mb-5">
             Building modern, scalable web applications with{" "}
-            <span className="font-bold text-gray-900">Next.js</span>,{" "}
-            <span className="font-bold text-gray-900">React</span>,{" "}
-            <span className="font-bold text-gray-900">Node.js</span>,{" "}
-            <span className="font-bold text-gray-900">Tailwind CSS</span> &amp;{" "}
-            <span className="font-bold text-gray-900">PostgreSQL</span>.
+            <span className="font-bold text-gray-900 dark:text-white">Next.js</span>,{" "}
+            <span className="font-bold text-gray-900 dark:text-white">React</span>,{" "}
+            <span className="font-bold text-gray-900 dark:text-white">Node.js</span>,{" "}
+            <span className="font-bold text-gray-900 dark:text-white">Tailwind CSS</span> &amp;{" "}
+            <span className="font-bold text-gray-900 dark:text-white">PostgreSQL</span>.
           </p>
 
           <div className="grid grid-cols-2 gap-3 w-full">
@@ -260,7 +260,7 @@ export function Hero() {
             <a
               href={personalInfo.resumePath}
               download={personalInfo.resumeFilename}
-              className="inline-flex items-center justify-center gap-1.5 text-white bg-gray-900 hover:bg-black px-4 py-3.5 rounded-xl font-bold text-xs tracking-wide uppercase transition-colors shadow-sm"
+              className="inline-flex items-center justify-center gap-1.5 text-white bg-gray-900 hover:bg-black dark:bg-white dark:text-gray-950 dark:hover:bg-gray-200 px-4 py-3.5 rounded-xl font-bold text-xs tracking-wide uppercase transition-colors shadow-sm"
             >
               <Download className="w-4 h-4 shrink-0" />
               Resume
@@ -281,7 +281,7 @@ export function Hero() {
           initial={prefersReduced ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="relative w-full h-[330px] sm:h-[370px] mt-6 flex items-end justify-center cursor-pointer focus:outline-none"
+          className="relative w-full h-[390px] sm:h-[420px] mt-4 flex items-end justify-center cursor-pointer focus:outline-none"
         >
           {/* Soft crimson aura behind portrait */}
           <div
@@ -289,7 +289,7 @@ export function Hero() {
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "radial-gradient(circle at 50% 60%, rgba(163,21,21,0.09) 0%, transparent 65%)",
+                "radial-gradient(circle at 50% 60%, rgba(163,21,21,0.12) 0%, transparent 65%)",
             }}
           />
 
@@ -305,14 +305,13 @@ export function Hero() {
             />
           </div>
 
-          {/* Top Mask Layer (100% opaque white backing when masked, 20% Spider-Man on tap) */}
+          {/* Top Mask Layer (100% opaque backdrop when masked, 20% Spider-Man on tap) */}
           <motion.div
             animate={{ opacity: mobileUnmasked ? 0.2 : 1 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-0 flex items-end justify-center z-20"
-            style={{
-              backgroundColor: mobileUnmasked ? "transparent" : "#ffffff",
-            }}
+            className={`absolute inset-0 flex items-end justify-center z-20 transition-colors duration-300 ${
+              mobileUnmasked ? "bg-transparent" : "bg-white dark:bg-[#09090b]"
+            }`}
           >
             <Image
               src={personalInfo.heroImage}

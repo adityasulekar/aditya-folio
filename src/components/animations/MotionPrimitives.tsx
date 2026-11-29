@@ -114,13 +114,13 @@ export function SectionHeader({
     <FadeInUp className="text-center mb-12 md:mb-14 relative z-10">
       <div className="inline-flex items-center justify-center gap-2 mb-2">
         {showSpiderIcon && (
-          <SpiderIconSvg className="w-4 h-4 text-[#a31515] shrink-0" />
+          <SpiderIconSvg className="w-4 h-4 text-[#a31515] dark:text-[#ef4444] shrink-0" />
         )}
-        <p className="text-[11px] md:text-xs font-bold tracking-[0.22em] uppercase text-[#a31515]">
+        <p className="text-[11px] md:text-xs font-bold tracking-[0.22em] uppercase text-[#a31515] dark:text-[#ef4444]">
           {eyebrow}
         </p>
       </div>
-      <h2 className="text-4xl sm:text-5xl font-black italic uppercase tracking-tighter text-gray-900 spider-title-shadow">
+      <h2 className="text-4xl sm:text-5xl font-black italic uppercase tracking-tighter text-gray-900 dark:text-white spider-title-shadow">
         {title}
       </h2>
       {prefersReduced ? (

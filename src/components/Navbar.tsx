@@ -5,6 +5,7 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Menu, X, Download } from "lucide-react";
 import clsx from "clsx";
 import { personalInfo } from "@/data/personal";
+import { ThemeToggle } from "./ThemeToggle";
 
 const navLinks = [
   { label: "About", href: "#about" },
@@ -70,14 +71,14 @@ export function Navbar() {
           href="#hero"
           className={clsx(
             "text-2xl font-black tracking-tighter italic uppercase flex items-center transition-colors",
-            scrolled ? "text-white" : "text-gray-900"
+            scrolled ? "text-white" : "text-gray-900 dark:text-white"
           )}
         >
           <span className="text-[#dc2626]">A</span>
           <span>DITYA.</span>
         </a>
 
-        {/* Desktop Nav Links */}
+        {/* Desktop Nav Links + Theme Toggle */}
         <div className="hidden md:flex items-center gap-7 lg:gap-8">
           {navLinks.map((link) => {
             const isActive = activeId === link.href.replace("#", "");
@@ -92,8 +93,8 @@ export function Navbar() {
                       ? "text-white"
                       : "text-gray-400 hover:text-white"
                     : isActive
-                    ? "text-[#a31515]"
-                    : "text-gray-600 hover:text-gray-950"
+                    ? "text-[#a31515] dark:text-[#ef4444]"
+                    : "text-gray-600 hover:text-gray-950 dark:text-gray-400 dark:hover:text-white"
                 )}
               >
                 {link.label}
@@ -107,23 +108,29 @@ export function Navbar() {
               </a>
             );
           })}
+
+          <ThemeToggle scrolled={scrolled} />
         </div>
 
-        {/* Mobile Menu Toggle */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={mobileOpen}
-          className={clsx(
-            "md:hidden p-2 rounded-lg transition-colors cursor-pointer",
-            scrolled
-              ? "text-gray-300 hover:text-white hover:bg-white/10"
-              : "text-gray-800 hover:text-[#a31515] hover:bg-black/5"
-          )}
-        >
-          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        {/* Mobile Actions: Theme Toggle + Menu Button */}
+        <div className="flex md:hidden items-center gap-3">
+          <ThemeToggle scrolled={scrolled} />
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+            className={clsx(
+              "p-2 rounded-lg transition-colors cursor-pointer",
+              scrolled
+                ? "text-gray-300 hover:text-white hover:bg-white/10"
+                : "text-gray-800 hover:text-[#a31515] hover:bg-black/5 dark:text-gray-200 dark:hover:text-white dark:hover:bg-white/10"
+            )}
+          >
+            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Dropdown Drawer */}

@@ -36,9 +36,9 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative w-full bg-gray-50 text-gray-900 py-16 md:py-20 px-6 md:px-16 lg:px-24 flex flex-col items-center justify-center overflow-hidden border-t border-gray-100"
+      className="relative w-full bg-gray-50 dark:bg-[#0f0f12] text-gray-900 dark:text-gray-100 py-16 md:py-20 px-6 md:px-16 lg:px-24 flex flex-col items-center justify-center overflow-hidden border-t border-gray-100 dark:border-white/10 transition-colors duration-300"
     >
-      <SpiderWebSvg className="absolute -left-24 -bottom-24 w-[420px] h-[420px] md:w-[600px] md:h-[600px] text-gray-900 opacity-[0.04] pointer-events-none" />
+      <SpiderWebSvg className="absolute -left-24 -bottom-24 w-[420px] h-[420px] md:w-[600px] md:h-[600px] text-gray-900 dark:text-white opacity-[0.04] dark:opacity-[0.05] pointer-events-none" />
 
       <SectionHeader
         eyebrow="Get In Touch"
@@ -56,14 +56,14 @@ export function Contact() {
             <motion.a
               href={`mailto:${personalInfo.email}`}
               whileHover={prefersReduced ? undefined : { y: -3 }}
-              className="flex items-center gap-3 bg-white border border-gray-200/80 rounded-xl p-4 shadow-sm hover:border-[#a31515]/40 hover:shadow transition-all"
+              className="flex items-center gap-3 bg-white dark:bg-[#141417] border border-gray-200/80 dark:border-white/10 rounded-xl p-4 shadow-sm hover:border-[#a31515]/40 dark:hover:border-[#ef4444]/40 hover:shadow transition-all"
             >
-              <Mail className="w-4 h-4 text-[#a31515] shrink-0" />
+              <Mail className="w-4 h-4 text-[#a31515] dark:text-[#ef4444] shrink-0" />
               <div className="min-w-0">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">
                   Email
                 </p>
-                <p className="text-xs font-bold text-gray-900 truncate">
+                <p className="text-xs font-bold text-gray-900 dark:text-white truncate">
                   {personalInfo.email}
                 </p>
               </div>
@@ -74,14 +74,14 @@ export function Contact() {
             <motion.a
               href={personalInfo.phoneHref}
               whileHover={prefersReduced ? undefined : { y: -3 }}
-              className="flex items-center gap-3 bg-white border border-gray-200/80 rounded-xl p-4 shadow-sm hover:border-[#a31515]/40 hover:shadow transition-all"
+              className="flex items-center gap-3 bg-white dark:bg-[#141417] border border-gray-200/80 dark:border-white/10 rounded-xl p-4 shadow-sm hover:border-[#a31515]/40 dark:hover:border-[#ef4444]/40 hover:shadow transition-all"
             >
-              <Phone className="w-4 h-4 text-[#a31515] shrink-0" />
+              <Phone className="w-4 h-4 text-[#a31515] dark:text-[#ef4444] shrink-0" />
               <div className="min-w-0">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">
                   Phone
                 </p>
-                <p className="text-xs font-bold text-gray-900 truncate">
+                <p className="text-xs font-bold text-gray-900 dark:text-white truncate">
                   {personalInfo.phone}
                 </p>
               </div>
@@ -91,14 +91,14 @@ export function Contact() {
           <StaggerItem>
             <motion.div
               whileHover={prefersReduced ? undefined : { y: -3 }}
-              className="flex items-center gap-3 bg-white border border-gray-200/80 rounded-xl p-4 shadow-sm"
+              className="flex items-center gap-3 bg-white dark:bg-[#141417] border border-gray-200/80 dark:border-white/10 rounded-xl p-4 shadow-sm"
             >
-              <MapPin className="w-4 h-4 text-[#a31515] shrink-0" />
+              <MapPin className="w-4 h-4 text-[#a31515] dark:text-[#ef4444] shrink-0" />
               <div className="min-w-0">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">
                   Location
                 </p>
-                <p className="text-xs font-bold text-gray-900 truncate">
+                <p className="text-xs font-bold text-gray-900 dark:text-white truncate">
                   {personalInfo.location}
                 </p>
               </div>
@@ -110,13 +110,13 @@ export function Contact() {
         <FadeInUp delay={0.1}>
           <form
             onSubmit={handleSubmit}
-            className="bg-white border border-gray-200/80 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5"
+            className="bg-white dark:bg-[#141417] border border-gray-200/80 dark:border-white/10 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="block text-[11px] font-bold uppercase tracking-wider text-gray-600 mb-2"
+                  className="block text-[11px] font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-2"
                 >
                   Your Name
                 </label>
@@ -127,14 +127,14 @@ export function Contact() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Aditya Sulekar"
-                  className="w-full rounded-xl border border-gray-200 bg-gray-50/60 px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#a31515] focus:bg-white focus:outline-none transition-colors"
+                  className="w-full rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50/60 dark:bg-white/5 px-4 py-3 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:border-[#a31515] dark:focus:border-[#ef4444] focus:bg-white dark:focus:bg-[#1a1a1f] focus:outline-none transition-colors"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="block text-[11px] font-bold uppercase tracking-wider text-gray-600 mb-2"
+                  className="block text-[11px] font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-2"
                 >
                   Your Email
                 </label>
@@ -145,7 +145,7 @@ export function Contact() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full rounded-xl border border-gray-200 bg-gray-50/60 px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#a31515] focus:bg-white focus:outline-none transition-colors"
+                  className="w-full rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50/60 dark:bg-white/5 px-4 py-3 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:border-[#a31515] dark:focus:border-[#ef4444] focus:bg-white dark:focus:bg-[#1a1a1f] focus:outline-none transition-colors"
                 />
               </div>
             </div>
@@ -153,7 +153,7 @@ export function Contact() {
             <div>
               <label
                 htmlFor="contact-message"
-                className="block text-[11px] font-bold uppercase tracking-wider text-gray-600 mb-2"
+                className="block text-[11px] font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-2"
               >
                 Message
               </label>
@@ -164,7 +164,7 @@ export function Contact() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Let's build something amazing together..."
-                className="w-full rounded-xl border border-gray-200 bg-gray-50/60 px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#a31515] focus:bg-white focus:outline-none transition-colors resize-none"
+                className="w-full rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50/60 dark:bg-white/5 px-4 py-3 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:border-[#a31515] dark:focus:border-[#ef4444] focus:bg-white dark:focus:bg-[#1a1a1f] focus:outline-none transition-colors resize-none"
               />
             </div>
 
@@ -179,21 +179,24 @@ export function Contact() {
             </motion.button>
 
             {submitted && (
-              <p className="text-xs text-center font-semibold text-gray-600">
+              <p className="text-xs text-center font-semibold text-gray-600 dark:text-gray-300">
                 Opening your email client to send the message to{" "}
-                <span className="text-[#a31515]">{personalInfo.email}</span>.
+                <span className="text-[#a31515] dark:text-[#ef4444]">
+                  {personalInfo.email}
+                </span>
+                .
               </p>
             )}
 
             {/* Social & Resume Action Row */}
-            <div className="pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3">
+            <div className="pt-4 border-t border-gray-100 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <a
                   href={personalInfo.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub Profile"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-gray-200 bg-gray-50 text-xs font-bold text-gray-700 hover:border-gray-900 hover:text-gray-950 transition-colors"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 text-xs font-bold text-gray-700 dark:text-gray-200 hover:border-gray-900 hover:text-gray-950 dark:hover:border-white/40 dark:hover:text-white transition-colors"
                 >
                   <SiGithub className="w-3.5 h-3.5" />
                   GitHub
@@ -203,7 +206,7 @@ export function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn Profile"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-gray-200 bg-gray-50 text-xs font-bold text-gray-700 hover:border-[#0a66c2] hover:text-[#0a66c2] transition-colors"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 text-xs font-bold text-gray-700 dark:text-gray-200 hover:border-[#0a66c2] hover:text-[#0a66c2] dark:hover:border-sky-400 dark:hover:text-sky-400 transition-colors"
                 >
                   <FaLinkedin className="w-3.5 h-3.5" />
                   LinkedIn
@@ -213,7 +216,7 @@ export function Contact() {
               <a
                 href={personalInfo.resumePath}
                 download={personalInfo.resumeFilename}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-900 hover:bg-black text-white text-xs font-bold uppercase tracking-wider transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-900 hover:bg-black dark:bg-white dark:text-gray-950 dark:hover:bg-gray-200 text-white text-xs font-bold uppercase tracking-wider transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
                 Download Resume

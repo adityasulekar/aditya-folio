@@ -7,7 +7,7 @@ export function DiagonalMarquee() {
   return (
     <section
       aria-label="Core Specialties"
-      className="relative w-full h-[20vh] md:h-[28vh] bg-white overflow-hidden flex items-center justify-center z-40 border-y border-gray-100"
+      className="relative w-full h-[20vh] md:h-[28vh] bg-white dark:bg-[#09090b] overflow-hidden flex items-center justify-center z-40 border-y border-gray-100 dark:border-white/10 transition-colors duration-300"
     >
       {/* Top-left to bottom-right crimson ribbon */}
       <div className="absolute w-[115%] -rotate-3 bg-[#a31515] border-y-2 border-gray-950 py-2.5 md:py-3.5 shadow-lg">

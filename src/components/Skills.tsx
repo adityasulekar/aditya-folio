@@ -16,10 +16,10 @@ export function Skills() {
   return (
     <section
       id="skills"
-      className="relative w-full bg-white text-gray-900 py-16 md:py-20 px-6 md:px-16 lg:px-24 flex flex-col items-center justify-center overflow-hidden border-t border-gray-100"
+      className="relative w-full bg-white dark:bg-[#09090b] text-gray-900 dark:text-gray-100 py-16 md:py-20 px-6 md:px-16 lg:px-24 flex flex-col items-center justify-center overflow-hidden border-t border-gray-100 dark:border-white/10 transition-colors duration-300"
     >
       {/* Centered watermark spiderweb */}
-      <SpiderWebSvg className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] md:w-[760px] md:h-[760px] text-gray-900 opacity-[0.03] pointer-events-none" />
+      <SpiderWebSvg className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] md:w-[760px] md:h-[760px] text-gray-900 dark:text-white opacity-[0.03] dark:opacity-[0.04] pointer-events-none" />
 
       <SectionHeader eyebrow="Arsenal & Expertise" title="TECHNICAL SKILLS." />
 
@@ -32,16 +32,16 @@ export function Skills() {
             <motion.div
               whileHover={prefersReduced ? undefined : { y: -4 }}
               transition={{ duration: 0.2 }}
-              className="h-full bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:border-[#a31515]/25 transition-all duration-300 p-5 sm:p-6"
+              className="h-full bg-white dark:bg-[#141417] rounded-2xl border border-gray-100 dark:border-white/10 shadow-sm hover:shadow-md hover:border-[#a31515]/25 dark:hover:border-[#ef4444]/40 transition-all duration-300 p-5 sm:p-6"
             >
               <div className="flex items-center justify-between gap-3 mb-4">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-2 h-2 rounded-full bg-[#a31515] shrink-0" />
-                  <h3 className="text-sm sm:text-base font-black uppercase tracking-tight text-gray-900">
+                  <span className="w-2 h-2 rounded-full bg-[#a31515] dark:bg-[#ef4444] shrink-0" />
+                  <h3 className="text-sm sm:text-base font-black uppercase tracking-tight text-gray-900 dark:text-white">
                     {category.title}
                   </h3>
                 </div>
-                <span className="rounded-full border border-gray-200 bg-gray-50 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gray-500 shrink-0">
+                <span className="rounded-full border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 shrink-0">
                   {category.shortLabel}
                 </span>
               </div>
@@ -50,11 +50,11 @@ export function Skills() {
                 {category.skills.map((skill) => (
                   <span
                     key={skill.name}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-50 border border-gray-200/80 text-xs font-semibold text-gray-700 hover:border-[#a31515]/40 hover:text-[#a31515] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-50 dark:bg-white/5 border border-gray-200/80 dark:border-white/10 text-xs font-semibold text-gray-700 dark:text-gray-200 hover:border-[#a31515]/40 hover:text-[#a31515] dark:hover:border-[#ef4444]/50 dark:hover:text-[#ef4444] transition-colors"
                   >
                     <SkillIcon
                       iconKey={skill.iconKey}
-                      className="w-3.5 h-3.5 text-[#a31515]/80 shrink-0"
+                      className="w-3.5 h-3.5 text-[#a31515]/80 dark:text-[#ef4444] shrink-0"
                     />
                     {skill.name}
                   </span>
