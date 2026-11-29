@@ -84,7 +84,23 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-left,
-  .animate-marquee-right {
+  .animate-marquee-right,
+  .animate-web-zoom {
     animation: none;
   }
+}
+
+@keyframes webZoomPulse {
+  0%,
+  100% {
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+.animate-web-zoom {
+  animation: webZoomPulse 2.8s ease-in-out infinite;
+  transform-origin: center center;
 }
